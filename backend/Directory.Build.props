@@ -1,0 +1,17 @@
+<Project>
+
+  <!--
+    C# Dev Kit (VS Code) menyuntik CustomAfterMicrosoftCommonTargets +
+    CustomAfterMicrosoftCommonCrossTargetingTargets ke environment terminal, sehingga
+    `dotnet build` biasa ikut meng-import target design-time extension
+    (dist/msbuild/Microsoft.NET.ProjectData.targets). Task DLL di sana butuh host .NET 10,
+    sedangkan Dev Kit memilih SDK sesuai TargetFramework (net8.0) -> MSB4062
+    "Could not load file or assembly 'System.Runtime, Version=10.0.0.0'".
+    Dinetralkan di sini; design-time build di dalam VS Code tetap jalan.
+  -->
+  <PropertyGroup>
+    <CustomAfterMicrosoftCommonTargets></CustomAfterMicrosoftCommonTargets>
+    <CustomAfterMicrosoftCommonCrossTargetingTargets></CustomAfterMicrosoftCommonCrossTargetingTargets>
+  </PropertyGroup>
+
+</Project>
